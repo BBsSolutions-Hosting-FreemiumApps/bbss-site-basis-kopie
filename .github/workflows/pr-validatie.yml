@@ -19,6 +19,10 @@ jobs:
             exit 1
           fi
           echo "Geen oude naam in toegevoegde regels."
+      - name: Placeholder-herinnering (waarschuwing, niet blokkerend)
+        run: |
+          COUNT=$(cat *.html privacy/index.html css/*.css llm.txt robots.txt 2>/dev/null | grep -o '\[' | wc -l)
+          echo "::warning::De sitebestanden bevatten ${COUNT} vierkante haken (placeholders en JSON-arrays). De go-live-checklist in AGENTS.md is een verplichte stap vóór de eerste productie-uitrol; een groene PR zegt daar niets over."
 
       - name: Sync-controle (negen gesyncte content-bestanden)
         run: |

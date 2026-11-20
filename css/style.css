@@ -44,7 +44,7 @@
 *::before,
 *::after { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--spacing-unit) * 8); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -135,9 +135,13 @@ a { color: var(--color-primary); }
 .site-nav__link--cta { font-weight: 600; }
 
 /* Mobiel: links compacter, de CTA blijft altijd zichtbaar.
-   scroll-padding houdt sectietitels vrij van de sticky header. */
+   scroll-padding houdt sectietitels vrij van de sticky header en
+   geldt op alle breedtes (64px): boven 30em past de navigatie op
+   een regel; daaronder kan hij op meerdere regels ombreken en
+   wordt de header tot circa 120px hoog (gemeten op 360px), daar
+   een eigen, ruime waarde (128px). */
 @media (max-width: 30em) {
-  html { scroll-padding-top: calc(var(--spacing-unit) * 6); }
+  html { scroll-padding-top: calc(var(--spacing-unit) * 16); }
 
   .site-nav { gap: var(--spacing-unit); }
 

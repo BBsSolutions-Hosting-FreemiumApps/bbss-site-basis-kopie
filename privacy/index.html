@@ -34,31 +34,49 @@
   </header>
   <!-- header:end -->
 
-  <main class="section" id="main">
-    <div class="container">
-      <h1 class="page-header__title">Privacy</h1>
-      <p>[Korte inleiding: hoe [Bedrijfsnaam] omgaat met persoonsgegevens.]</p>
-      <!-- Vaste pagina: definitieve teksten laten controleren door iemand met juridische kennis. Bij een vertaalde site hoort deze pagina in elke taalmap aanwezig te zijn. -->
+  <main id="main">
+    <section class="section" id="page-header" data-section="page-header">
+      <div class="container">
+        <h1 class="page-header__title">Privacy</h1>
+        <p>[Korte inleiding: hoe [Bedrijfsnaam] omgaat met persoonsgegevens.]</p>
+        <!-- Vaste pagina: definitieve teksten laten controleren door iemand met juridische kennis. Bij een vertaalde site hoort deze pagina in elke taalmap aanwezig te zijn. -->
+      </div>
+    </section>
 
-      <h2 class="section__title">Welke gegevens wij verwerken</h2>
-      <p>[Tekst: welke categorieën gegevens worden verzameld en met welk doel.]</p>
+    <section class="section" id="gegevens" data-section="text">
+      <div class="container">
+        <h2 class="section__title">Welke gegevens wij verwerken</h2>
+        <p>[Tekst: welke categorieën gegevens worden verzameld en met welk doel.]</p>
+      </div>
+    </section>
 
-      <h2 class="section__title">Bewaren, delen en cookies</h2>
-      <p>[Tekst: bewaartermijnen, ingeschakelde verwerkers en derden; vermeld ook het gebruik van cookies of cookieloze statistieken.]</p>
+    <section class="section" id="bewaren" data-section="text">
+      <div class="container">
+        <h2 class="section__title">Bewaren, delen en cookies</h2>
+        <p>[Tekst: bewaartermijnen, ingeschakelde verwerkers en derden; vermeld ook het gebruik van cookies of cookieloze statistieken.]</p>
+      </div>
+    </section>
 
-      <h2 class="section__title">Jouw rechten</h2>
-      <p>[Tekst: inzage, correctie, verwijdering, bezwaar en de mogelijkheid om een klacht in te dienen bij de Autoriteit Persoonsgegevens.]</p>
+    <section class="section" id="rechten" data-section="text">
+      <div class="container">
+        <h2 class="section__title">Jouw rechten</h2>
+        <p>[Tekst: inzage, correctie, verwijdering, bezwaar en de mogelijkheid om een klacht in te dienen bij de Autoriteit Persoonsgegevens.]</p>
+      </div>
+    </section>
 
-      <h2 class="section__title">Contact</h2>
-      <p>[Hoe bezoekers een privacyvraag kunnen stellen: e-mailadres en postadres.]</p>
-    </div>
+    <section class="section" id="contact-privacy" data-section="text">
+      <div class="container">
+        <h2 class="section__title">Contact</h2>
+        <p>[Hoe bezoekers een privacyvraag kunnen stellen: e-mailadres en postadres.]</p>
+      </div>
+    </section>
   </main>
 
   <!-- footer:start -->
   <footer class="site-footer">
     <div class="container site-footer__inner">
       <p class="site-footer__text">[Jaar] [Bedrijfsnaam] · [vestigingsadres]</p>
-      <p class="site-footer__text">KvK [kvk-nummer] · [btw-id] · <a href="mailto:[e-mailadres]">[e-mailadres]</a> · <a href="/privacy">Privacy</a></p>
+      <p class="site-footer__text">KvK [kvk-nummer] · [btw-id] · <a href="mailto:[e-mailadres]">[e-mailadres]</a> · <a href="/privacy" aria-current="page">Privacy</a></p>
     </div>
   </footer>
   <!-- footer:end -->
