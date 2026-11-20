@@ -10,10 +10,10 @@ De basis volgt drie pijlers (CrocoBuilder-ready):
 2. **Eén centraal CSS-bestand** — alle kleuren, fonts, radius en spacing bovenaan in :root; elk onderdeel een herbruikbare BEM-class. Importeer dit bestand in CrocoBuilder Global Style Tools en alles is visueel bewerkbaar.
 3. **Geen Tailwind-utility-soep of inline styles** — schone component-classes zetten veel sneller om naar visueel bewerkbare stijlregels.
 
-## Structuur, bestand voor bestand
+## Structuur, bestand voor bestand (main-inventaris)
 
 - **index.html** — semantische one-pager (hero, diensten, over, FAQ als native details/summary, contact). Vervang de placeholders tussen [blokhaken] door de echte content.
-- **/privacy/index.html** — vaste privacypagina met placeholderblokken; de footerlink staat standaard op /privacy.
+- **/privacy/index.html** (alleen op main) — vaste privacypagina met placeholderblokken; de footerlink staat standaard op /privacy.
 - **css/style.css** — één centraal stijlblad: :root-variabelen bovenaan, BEM-classes (blok__element--modifier), basisstijlen voor header/nav/hero/secties/kaarten/FAQ/knoppen/footer.
 - **AGENTS.md** — de code-standaard als bron van waarheid voor alle AI-tools (zie hieronder).
 - **.github/copilot-instructions.md** en **.cursor/rules/** — verwijzen alleen naar AGENTS.md; regels wijzig je dus op één plek.
@@ -21,6 +21,7 @@ De basis volgt drie pijlers (CrocoBuilder-ready):
 - **.pages.yml.example** — Pages CMS-config voor klantbewerkingen; hernoemen naar .pages.yml en de GitHub App installeren (schema checken op pagescms.org/docs/configuration/).
 - **llm.txt** — korte omschrijving van de site voor AI-assistenten en vindbaarheid.
 - **robots.txt**, **404.html** (noindex, linkt terug naar start), **.gitignore**.
+- Padconventie: alle links en assets zijn root-relatief voor productie op een eigen domein; op een GitHub Pages-projectpad (github.io/repo/) werkt de gesyncte 404.html dus beperkt, bewust geaccepteerd. .devcontainer, .github (behalve de gesyncte PR-validatie-workflow), .cursor, _headers, sitemap.xml.example en _redirects.example bestaan alleen op main (zie AGENTS.md, Werkwijze).
 
 ## Nieuwe site starten, stap voor stap
 
@@ -28,7 +29,7 @@ De basis volgt drie pijlers (CrocoBuilder-ready):
 2. Repo naar Cloudflare Pages: Dashboard -> Workers & Pages -> Create -> Pages -> Connect to Git. Build-commando: geen; output-map: leeg (platte HTML). Production branch: main.
 3. Elke branch of PR krijgt automatisch een preview-URL; alleen main gaat naar productie.
 4. Custom domein: in de Cloudflare DNS een CNAME naar [project].pages.dev, of de domein-koppeling in het Pages-project.
-5. Optioneel Pages CMS (klant bewerkt zelf): .pages.yml.example hernoemen naar .pages.yml, Pages CMS GitHub App op de repo installeren, klant per e-mail uitnodigen als collaborator. Content en media mag de klant; opbouw en config blijven bij Ben.
+5. Optioneel Pages CMS (klant bewerkt zelf): .pages.yml.example hernoemen naar .pages.yml, Pages CMS GitHub App op de repo installeren, klant per e-mail uitnodigen als collaborator. Content en media mag de klant; opbouw en config blijven bij Ben. Activeer een pagina pas nadat de .pages.yml structured fields voor tekst en beelden zijn gemodelleerd; zonder fields opent Pages CMS de volledige HTML (incl. head, header en footer) voor de klant (zie AGENTS.md, Pages CMS).
 
 Preview in Codespaces (of lokaal): python3 -m http.server 8000 en poort 8000 openen.
 
@@ -38,7 +39,8 @@ Later richting WordPress? Volg de omzet-workflow hieronder.
 
 1. **Design system eerst**: importeer het volledige css/style.css (:root-tokens én álle component-classes) in CrocoBuilder Global Style Tools (CSS/JSON-import of MCP) zodat styling direct visueel bewerkbaar is.
 2. **Assets en basisstructuur via Novamira**: afbeeldingen naar de WordPress Media Library, daarna pagina's en eventuele JetEngine CPT's aanmaken.
-3. **Header, footer en secties via MCP**: header en footer eerst als globale templates via de CrocoBuilder Theme Builder, daarna per pagina de HTML-secties omzetten naar native Block-, Grid- en Link-elementen gekoppeld aan de geïmporteerde classes.
+3. **Theme Builder-paginatemplate eerst**: maak eerst het paginatemplate (of conditieknooppunt) met de juiste weergaveconditie aan, met daarin de skip-link en main met id="main" (NOVAMIRA.md, §8).
+4. **Header, footer en secties via MCP**: header en footer als globale templates aan dat template toewijzen, daarna per pagina de HTML-secties omzetten naar native Block-, Grid- en Link-elementen gekoppeld aan de geïmporteerde classes.
 
 ## AI-werkafspraken
 

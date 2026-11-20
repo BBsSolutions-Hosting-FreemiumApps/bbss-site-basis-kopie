@@ -5,8 +5,8 @@ Dit bestand is de bron van waarheid voor alle AI-tools die aan deze repo werken 
 ## HTML-code-basis (CrocoBuilder-ready)
 
 1. **Semantische HTML5 zonder onnodige wrappers.** Gebruik section, header, nav, article en footer. Geef secties, header en footer precies één .container voor de contentbreedte en gebruik daarbinnen alleen een extra Flex- of Grid-div waar de layout dat vereist, zoals .cards, .reviews en .faq. Dit komt overeen met CrocoBuilder Block- en Grid-elementen (en met Spectra- en Divi 5-containers).
-2. **Eén centraal CSS-bestand met design tokens.** Alle styling zit in css/style.css. Kleuren, typografie, radius en spacing staan als tokens bovenaan in :root, inclusief de tekst-op-kleur-tokens (--color-on-primary, --color-on-accent: accentkleur is licht en vraagt donkere tekst) en de twee rand-tokens (--color-border voor decoratieve randen, --color-border-strong, minimaal 3:1, voor betekenisdragende randen). Voor een nieuwe klant pas je alléén het token-blok aan.
-3. **Geen Tailwind-utility-soep en geen inline styles.** Schone component-classes zetten vele malen sneller om naar visueel bewerkbare stijlregels.
+2. **Eén centraal CSS-bestand met design tokens.** Alle styling zit in css/style.css. Kleuren, typografie, radius en spacing staan als tokens bovenaan in :root, inclusief de tekst-op-kleur-tokens (--color-on-primary, --color-on-accent: accentkleur is licht en vraagt donkere tekst) en de twee rand-tokens (--color-border voor decoratieve randen, --color-border-strong, minimaal 3:1, voor betekenisdragende randen). Voor een nieuwe klant pas je alléén het token-blok aan. Het token-blok bevat de per klant wisselende waarden (kleuren, fonts, radii, sectieruimte); herbruikbare typografie-details zoals line-heights van titels en em-schalingen staan bewust als literals bij hun component.
+3. **Geen Tailwind-utility-soep, geen inline styles, geen JavaScript-frameworks.** De basis is pure HTML5 en vanilla CSS; alle class-namen volgen strikt BEM (blok__element--modifier). Schone component-classes zetten vele malen sneller om naar visueel bewerkbare stijlregels.
 
 ## Structuurconventies
 
@@ -23,6 +23,8 @@ Dit bestand is de bron van waarheid voor alle AI-tools die aan deze repo werken 
 
 - Vaste structuur: /[pagina]/index.html met kebab-case namen.
 - Alle interne links en assets root-relatief (/css/style.css, /#contact); links zonder .html (Cloudflare Pages stuurt de .html-versie door, dus met extensie kost elke klik een extra redirect). Root-relatieve paden werken niet via file://, preview dus altijd via een http-server.
+- Root-relatieve paden zijn de standaard voor productie op een eigen domein; op een projectpad (zoals github.io/repo/) werken ze niet, de 404 op de docs-branch is die beperking bewust geaccepteerd.
+- Subpagina's zetten de h1 in een gelabelde page-header-sectie (data-section="page-header") en verdere inhoud in gelabelde text-secties; 404.html en privacy/index.html zijn het patroon.
 - De actieve link krijgt aria-current="page".
 - Header en footer staan tussen vaste commentaar-markers (header:start/header:end, footer:start/footer:end) en zijn op elke pagina identiek (op aria-current na). Wijzig ze altijd op alle pagina's tegelijk; één AI-tool past anders maar één pagina aan.
 - Breadcrumbs vanaf het tweede niveau: nav met ol, laatste item aria-current="page", plus een BreadcrumbList in de JSON-LD uit dezelfde tekst.
@@ -69,6 +71,7 @@ Dit bestand is de bron van waarheid voor alle AI-tools die aan deze repo werken 
 
 - Per klant een sitemap.xml met alle indexeerbare pagina's als absolute URL's (zonder 404- en bedankpagina's); activeer de Sitemap-regel in robots.txt.
 - _headers zet X-Robots-Tag: noindex op alle *.pages.dev-URL's, zodat alleen het productiedomein indexeerbaar is.
+- noindex is géén toegangsbeveiliging: *.pages.dev-preview-URL's zijn openbaar. Niet-openbare klantinhoud krijgt pas een preview nadat de toegang is afgeschermd (bijv. Cloudflare Access); test de preview zonder ingelogde sessie.
 - Sitemap, llm.txt en navigatie bijwerken bij elke nieuwe pagina.
 
 ## Relaunch en oude URL's
@@ -94,11 +97,13 @@ Dit bestand is de bron van waarheid voor alle AI-tools die aan deze repo werken 
 - Kerninhoud staat altijd statisch in de HTML; de pagina moet zonder JavaScript volledig leesbaar zijn.
 - FAQ's als native details/summary-elementen.
 - Geen CDN-afhankelijkheden.
-- Toegankelijkheid: skip-link direct na body (href naar id="main" op main), tekstcontrast ruim boven 3:1, randen: decoratief = --color-border, betekenisdragend = --color-border-strong, prefers-reduced-motion respecteren, zichtbare focusstijlen.
+- Toegankelijkheid: skip-link direct na body (href naar id="main" op main), tekstcontrast minimaal 4,5:1 voor gewone tekst en 3:1 voor grote tekst (WCAG 2.2 AA; test na elke klantpaletwissel óók gewone links op accentvlakken: op --color-accent geldt --color-on-accent, --color-primary haalt daar de 4,5:1 niet), randen: decoratief = --color-border, betekenisdragend = --color-border-strong, prefers-reduced-motion respecteren, zichtbare focusstijlen.
 - SEO: JSON-LD-blokken (LocalBusiness en FAQPage) uit dezelfde placeholders vullen als de FAQ-sectie.
-- Eén placeholder-notatie: alles tussen [ ]. Vaste lijst die [placeholder] blijft tot de opdrachtgever het aanlevert: bedrijfsgegevens, tweede taal en taalwissel-teksten, dienstnamen en FAQ-inhoud, formuliervelden, privacyteksten, eigen fonts, FAQ-openstand bij start. Vóór go-live levert zoeken op [ en op "voorbeeld" in de sitebestanden niets meer op (AGENTS.md en NOVAMIRA.md vallen erbuiten).
+- Eén placeholder-notatie: alles tussen [ ]. Vaste lijst die [placeholder] blijft tot de opdrachtgever het aanlevert: bedrijfsgegevens, tweede taal en taalwissel-teksten, dienstnamen en FAQ-inhoud, formuliervelden, privacyteksten, eigen fonts, FAQ-openstand bij start. Vóór go-live levert zoeken op [ en op "voorbeeld" in de sitebestanden niets meer op (AGENTS.md en NOVAMIRA.md vallen erbuiten; in JSON-LD zijn [ en ] array-syntax zoals "mainEntity": [ en dus géén placeholders, valideer JSON-LD apart als JSON).
 
 ## Go-live-checklist
+
+Deze checklist is een verplichte release-gate vóór de eerste productie-uitrol; de PR-validatie controleert alleen de oude naam en de sync, dus een groene PR betekent niet klaar voor livegang.
 
 1. Geen [ of "voorbeeld" meer in de sitebestanden (*.html, css/style.css, llm.txt, robots.txt, sitemap.xml, .pages.yml); AGENTS.md en NOVAMIRA.md vallen erbuiten.
 2. JSON-LD gevalideerd.
@@ -111,6 +116,7 @@ Dit bestand is de bron van waarheid voor alle AI-tools die aan deze repo werken 
 
 - Eén klus = één branch; merge pas naar main na controle.
 - De readme-branch bevat alleen documentatie en demo; sitemap.xml.example, _redirects.example, .clinerules, .vscode/tasks.json, _headers, .devcontainer, .cursor, .github (copilot-instructions, issue-sjablonen, pull request-sjablonen), assets/README.md en /privacy/index.html bestaan bewust alleen op main en worden niet gesynchroniseerd; uitzondering: .github/workflows/pr-validatie.yml is het tiende gesyncte bestand zodat ook readme-sync-PR's automatisch gecontroleerd worden. De tien gesyncte bestanden (css/style.css, 404.html, .pages.yml.example, llm.txt, AGENTS.md, NOVAMIRA.md, robots.txt, favicon.svg, .gitignore, .github/workflows/pr-validatie.yml) zijn identiek tussen de branches.
+- De readme-branch is bewust onbeschermd (geen verplichte PR of statuscheck) zodat sync-pushes direct kunnen landen; de sync-check vergelijkt bewust negen content-bestanden, de workflow zelf is het tiende gesyncte bestand en controleert zichzelf niet.
 - Eerst een audit (alleen rapporteren), daarna een fix met diff per wijziging; niets pushen zonder akkoord.
 - Nooit twee AI-tools tegelijk actief op dezelfde repo.
 - Elke PR wordt automatisch gecontroleerd door .github/workflows/pr-validatie.yml: toegevoegde regels in sitebestanden (*.html, css/, llm.txt, robots.txt) mogen de oude naam (BBs Site Template / bbss-site-template) niet bevatten; een PR naar readme faalt als de negen gesyncte content-bestanden na merge niet identiek aan main zijn; een main-PR die gesyncte bestanden wijzigt krijgt een waarschuwing dat de readme-sync volgt. De workflow zelf is het tiende gesyncte bestand en controleert zichzelf niet. Klantsites erven de workflow via de kopie en kunnen hem per klant verwijderen.

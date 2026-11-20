@@ -75,6 +75,7 @@
           <li><strong>.pages.yml.example</strong> — Pages CMS-config voor klantbewerkingen; hernoemen naar .pages.yml en de GitHub App installeren.</li>
           <li><strong>llm.txt, robots.txt, 404.html, .gitignore</strong> — verdere huistuin.</li>
           <li><strong>Branch readme</strong> — deze documentatie. Use this template kopieert alleen main, dus nieuwe sites starten schoon.</li>
+          <li><strong>Alleen op main</strong> — /privacy/index.html, .devcontainer, .cursor, _headers, sitemap.xml.example en _redirects.example horen bij de main-inventaris en staan niet op deze docs-branch (alleen de gesyncte PR-validatie-workflow reist mee; zie AGENTS.md, Werkwijze). Padconventie: root-relatief voor productie op een eigen domein; op een GitHub Pages-projectpad (github.io/repo/) werkt de gesyncte 404.html beperkt, bewust geaccepteerd.</li>
         </ul>
       </div>
     </section>
@@ -86,7 +87,7 @@
           <li>Op deze repo (bbss-site-basis-kopie): <strong>Use this template</strong> en hernoem de repo naar de klant of site.</li>
           <li>Koppel de repo aan <strong>Cloudflare Pages</strong> via de GitHub Git-integratie: geen build-commando, output-map leeg, main = productie, elke branch of PR krijgt een eigen preview-URL.</li>
           <li>Koppel het domein in de Cloudflare DNS (CNAME naar het Pages-project).</li>
-          <li>Optioneel Pages CMS: .pages.yml.example hernoemen naar .pages.yml, GitHub App installeren, klant per e-mail uitnodigen als collaborator.</li>
+          <li>Optioneel Pages CMS: .pages.yml.example hernoemen naar .pages.yml, GitHub App installeren, klant per e-mail uitnodigen als collaborator. Activeer een pagina pas nadat de .pages.yml structured fields zijn gemodelleerd; zonder fields opent Pages CMS de volledige HTML voor de klant.</li>
         </ol>
         <p>Snelle preview via Codespaces of lokaal: python3 -m http.server 8000. Let op: GitHub Pages publiceert een private repo als openbare site; echte klantsites altijd via Cloudflare Pages uitrollen.</p>
       </div>
@@ -98,7 +99,8 @@
         <ol>
           <li><strong>Design system eerst:</strong> importeer het volledige css/style.css (:root-tokens én álle component-classes) in CrocoBuilder Global Style Tools (CSS/JSON of MCP).</li>
           <li><strong>Assets en basisstructuur via Novamira:</strong> afbeeldingen naar de WordPress Media Library, daarna pagina's en eventuele JetEngine CPT's aanmaken.</li>
-          <li><strong>Header, footer en secties via MCP:</strong> header en footer eerst als globale templates via de Theme Builder, daarna per pagina de HTML-secties (gevonden via de data-section-attributen) omzetten naar native Block-, Grid- en Link-elementen gekoppeld aan de geïmporteerde classes.</li>
+          <li><strong>Theme Builder-paginatemplate eerst:</strong> maak eerst het paginatemplate (of conditieknooppunt) met de juiste weergaveconditie aan, met daarin de skip-link en main met id="main" (NOVAMIRA.md, §8).</li>
+          <li><strong>Header, footer en secties via MCP:</strong> header en footer als globale templates aan dat template toewijzen, daarna per pagina de HTML-secties (gevonden via de data-section-attributen) omzetten naar native Block-, Grid- en Link-elementen gekoppeld aan de geïmporteerde classes.</li>
         </ol>
       </div>
     </section>
