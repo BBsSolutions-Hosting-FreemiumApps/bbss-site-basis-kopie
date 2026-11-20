@@ -35,8 +35,11 @@ Reken alle calc()- en clamp()-waarden uit het aangeleverde css/style.css. Standa
 | clamp h2 | 24px mobiel tot 32px desktop |
 | .hero__subtitle | 18px (1.125rem), max-width 45rem (720px) |
 | --line-height | 1.6 (h1-titels .hero__title/.page-header__title 1.2, .section__title 1.25) |
+| scroll-padding-top | 64px (calc(--spacing-unit x 8)) op alle breedtes; 128px (x 16) t/m 480px |
 
 **Breakpoints:** de CSS gebruikt 30em (480px, nav-vercompacting) en 40em (640px, token-override). Stelt de builder custom breakpoints in op 480/640px; kan dat niet, gebruik dan de dichtstbijzijnde builder-breakpoint (meestal 768px) en controleer het resultaat visueel.
+
+**clamp()-interpolatie (bij 16px root):** h1 loopt op van 32px (vanaf 640px viewport, 5vw) naar 48px (vanaf 960px); h2 loopt van 24px (vanaf circa 686px, 3.5vw) naar 32px (vanaf circa 914px). Binnen die vensters is de waarde lineair in de viewportbreedte, geen vast getal. Kolomwissels auto-fit minmax(16rem, 1fr): 2 kolommen zodra het grid 528px binnenruimte heeft, 3 kolommen vanaf 800px binnenruimte; bij 16px container-padding is dat circa 560px resp. 832px viewport. Behoud clamp() en minmax() via de geïmporteerde CSS; schrijf alleen bij een handmatige omzetting de volledige formules en binnenbreedtes uit.
 
 **Statussen en gedrag (hover/focus):** neem de kleuren over uit de CSS, niet zelf kiezen:
 
@@ -62,6 +65,7 @@ Auto-fit en minmax() kunnen niet als waarde in de invoervelden van een visuele b
 - **.container** is geen per-element class maar de containerinstelling van het template: maximale breedte 1152px inclusief padding-inline 16px (netto contentbreedte 1120px). Stel dat één keer in; herhaal de class niet per Block.
 - Elke sectie draagt een anker-id (ook de hero: id="hero") én een **data-section-attribuut** met het sectielabel. Gebruik het label als naam van het CrocoBuilder-blok. Elke sectie wordt een **Block met tag section**; het oorspronkelijke id en de classes komen mee als blokattributen. Ondersteunt de builder geen vrij data-*-veld, dan vervalt data-section zonder gevolg: het is conversiehulp, id en classes zijn de blijvende ankers.
 - Kaarten binnen een sectie komen in een Grid-element, elke kaart apart als Block met tag article (of figure).
+- Subpagina's (404, privacy, tekstpagina's): de paginakop is een Block met tag section, anker-id en data-section="page-header" (bevat de h1 met class page-header__title); de inhoudsblokken zijn aparte Blocks met data-section="text" en eigen anker-id. In WordPress is 404.html een eigen fouttemplate van het thema met dezelfde opbouw (paginakop overnemen, navigatie van het thema laten).
 - Vaste labels: hero, services, reviews, about, faq, contact (like-for-like); page-header (paginakop-blok); text (tekstblok); team (team-grid); pricing (prijstabel/-kaarten); gallery (afbeeldingen-grid met lightbox); cta (CTA-banner); posts (blog-/berichtengrid, JetEngine-loop indien regel 7); form (JetFormBuilder, geplaatst volgens regel 5); map (kaart-blok, embed volgens de klik-om-te-laden-regel).
 
 ## 4b. Header, footer en notice-balk (Theme Builder)
@@ -74,7 +78,7 @@ De HTML-commentaarmarkers (header:start/end, footer:start/end) vervallen na omze
 | .site-header__inner (flex, space-between, wrap) | Flex-container |
 | .site-header__brand | Link-element met class (of Heading met link erin) |
 | nav.site-nav | Nav Menu-element met class site-nav |
-| nav-CTA (.site-nav__link--cta.btn.btn--primary) | menu-item met extra CSS-klassen, of aparte Link naast het Nav Menu |
+| nav-CTA (.site-nav__link--cta.btn.btn--primary) | standaard een aparte Link-element naast het Nav Menu; menu-item met extra CSS-klassen alleen als de gegenereerde menu-HTML de klassen aantoonbaar op de <a> (niet de <li>) zet |
 | footer.site-footer + p's | Block met tag footer; Flex-wrap met twee Text-elementen met classes |
 | aside.notice (boven de header) | aparte boven-pagina-regio of bovenaan in de header-template, altijd vóór .site-header |
 
@@ -83,7 +87,7 @@ De skip-link (href="#main") en main met id="main" zitten in het paginatemplate (
 ## 5. Knoppen (Link), navigatie, FAQ (Collection+Accordion) en formulieren (JetFormBuilder)
 
 - CrocoBuilder kent géén apart Button- of Form-element: elementen met classes btn en btn--primary worden **Link-elementen** met die classes; de tekstkleur komt uit --color-on-primary. Een submitknoop binnen een formulier hoort bij het formulier (JetFormBuilder).
-- Navigatie-CTA: pas de btn-classes toe op het WordPress-menu-item (extra CSS-klassen), of plaats de CTA als aparte Link-element naast het Nav Menu-element; op mobiel blijft de CTA altijd zichtbaar als knop. Submenu's maximaal één niveau diep.
+- Navigatie-CTA: standaard een aparte Link-element naast het Nav Menu-element (WordPress zet extra menu-item-klassen vaak op de <li>, terwijl de btn-classes op de <a> horen); een menu-item met extra CSS-klassen is de fallback als de gegenereerde HTML de klassen op de <a> zet en de focusstijl behouden blijft. Op mobiel blijft de CTA altijd zichtbaar als knop. Submenu's maximaal één niveau diep.
 - FAQ-secties (details/summary) worden een **Collection-element met gedrag Accordion**; **default: alle items dicht, net als native details** (een open item is een bewuste keuze van de opdrachtgever). Heeft de builder geen Collection-Accordion, dan core Details-elementen behouden of een JetEngine-listing met accordion-gedrag.
 - Reviews (figure/blockquote) worden een quote- of testimonial-blok.
 - Formulieren zijn géén CrocoBuilder-element: bouw het formulier in **JetFormBuilder** en plaats het via het JetForm-blok of de JetFormBuilder-shortcode. Velden met labels, browser-validatie, honeypot als verborgen veld, privacyzin en (indien van toepassing) een niet-vooraf-aangevinkt akkoordveld. Verwerken gebeurt via de bestaande n8n-webhook of Forms-integratie, zonder capture-diensten van derden.
