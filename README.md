@@ -18,7 +18,7 @@ Voor een snelle preview van dit template zelf kan ook GitHub Pages (workflow: St
 
 ## Meer weten
 
-- Volledige documentatie en werkwijze: branch **readme** (Use this template kopieert alleen main, dus deze splitsing vervuilt nieuwe sites niet)
+- Volledige documentatie en werkwijze: branch **readme**, online leesbaar op https://bbssolutions-hosting-freemiumapps.github.io/bbss-site-basis-kopie/ (Use this template kopieert alleen main, dus deze splitsing vervuilt nieuwe sites niet)
 - Code-standaard en AI-werkafspraken: **AGENTS.md** in de repo-root
 - Conversie naar WordPress: **NOVAMIRA.md** in de repo-root
 - Codespaces werkt meteen: devcontainer staat klaar, preview met python3 -m http.server 8000
