@@ -22,3 +22,4 @@ Voor een snelle preview van dit template zelf kan ook GitHub Pages (workflow: St
 - Code-standaard en AI-werkafspraken: **AGENTS.md** in de repo-root
 - Conversie naar WordPress: **NOVAMIRA.md** in de repo-root
 - Codespaces werkt meteen: devcontainer staat klaar, preview met python3 -m http.server 8000
+<!-- proefregel voor Copilot review-demo, verwijderen na afronding -->
