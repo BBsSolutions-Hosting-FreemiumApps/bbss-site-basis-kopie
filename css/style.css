@@ -174,6 +174,23 @@ a { color: var(--color-primary); }
   line-height: 1.2;
 }
 
+/* ---------- Breadcrumbs (subpagina's, vanaf het tweede niveau) ---------- */
+.breadcrumbs__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--spacing-unit));
+  margin: 0 0 calc(var(--spacing-unit) * 2);
+  padding: 0;
+  list-style: none;
+  color: var(--color-text-muted);
+  font-size: 0.9em;
+}
+
+.breadcrumbs__item + .breadcrumbs__item::before {
+  content: "/";
+  margin-right: calc(var(--spacing-unit));
+}
+
 /* ---------- Secties ---------- */
 .section { padding-block: var(--space-section); }
 
