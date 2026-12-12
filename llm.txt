@@ -5,6 +5,7 @@
 ## Pagina's
 
 - / : startpagina met hero, diensten, reviews, over, veelgestelde vragen en contact.
+- /gutenberg : Gutenberg met Spectra, Astra en ZipWP — de lichtste WordPress-route.
 
 ## Contact
 
